@@ -16,10 +16,10 @@ HexaPulse is a native Apple Watch application that provides real-time audio visu
 - Microphone access enabled
 
 ## Installation
-HexaPulse is available on the Apple App Store. Search for "HexaPulse" in the App Store on your Apple Watch or iPhone Companion App.
+HexaPulse is available on the Apple App Store: https://apps.apple.com/us/app/hexapulse/id6761449538
 
 ## Support
-For support requests, bug reports, or feature suggestions, please visit the [Support Page](https://noktirnal42.github.io/hexapulse-support/).
+For support requests, bug reports, or feature suggestions, please visit the [Support Page](https://noktirnal42.github.io/hexapulse/support/).
 
 ## Privacy
 HexaPulse requires microphone access to visualize audio in real-time. Your audio is processed locally on your device and is never recorded or transmitted.

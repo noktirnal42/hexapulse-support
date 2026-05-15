@@ -3,314 +3,612 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HexaPulse - Audio Visualization for Apple Watch</title>
+    <title>HexaPulse - Audio Visualizer for Apple Watch</title>
+    <meta name="description" content="HexaPulse is a live audio visualizer for Apple Watch, built for artists, DJs, musicians, and anyone who wants sound to become motion.">
     <style>
+        :root {
+            --bg: #060507;
+            --panel: #111015;
+            --panel-2: #18151e;
+            --ink: #f8f3ea;
+            --muted: #b5abb8;
+            --line: rgba(255, 255, 255, 0.12);
+            --hot: #ff0f7b;
+            --sun: #ffd21a;
+            --cyan: #12f4e9;
+            --orange: #ff7a18;
+        }
+
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
+        }
+
+        html {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: #000;
+            min-width: 320px;
+            overflow-x: hidden;
+            background:
+                radial-gradient(circle at 82% 12%, rgba(255, 15, 123, 0.18), transparent 30rem),
+                radial-gradient(circle at 14% 18%, rgba(18, 244, 233, 0.12), transparent 28rem),
+                var(--bg);
+            line-height: 1.5;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        .site-nav {
+            position: fixed;
+            z-index: 20;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 18px clamp(20px, 4vw, 56px);
+            background: rgba(6, 5, 7, 0.72);
+            border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(18px);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            font-weight: 800;
+            letter-spacing: 0;
+        }
+
+        .brand img {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 650;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            color: var(--ink);
+        }
+
+        .app-store-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0 18px;
+            border-radius: 8px;
+            background: var(--ink);
+            color: #08070a;
+            text-decoration: none;
+            font-weight: 800;
+            box-shadow: 0 10px 35px rgba(255, 15, 123, 0.18);
+        }
+
+        .app-store-link:hover {
+            transform: translateY(-1px);
         }
 
         .hero {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 100px 40px;
-            text-align: center;
-            min-height: 100vh;
+            position: relative;
+            min-height: 92vh;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(320px, 0.88fr);
+            align-items: center;
+            gap: clamp(36px, 6vw, 90px);
+            padding: 128px clamp(20px, 5vw, 72px) 72px;
+            overflow: hidden;
+        }
+
+        .hero-copy {
+            max-width: 760px;
+            min-width: 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .eyebrow {
+            color: var(--cyan);
+            font-size: 13px;
+            font-weight: 850;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-size: clamp(56px, 9vw, 120px);
+            line-height: 0.9;
+            letter-spacing: 0;
+            max-width: 8ch;
+            margin-bottom: 28px;
+        }
+
+        .hero-copy p {
+            max-width: 620px;
+            color: var(--muted);
+            font-size: clamp(18px, 2vw, 25px);
+            line-height: 1.45;
+            margin-bottom: 34px;
+            overflow-wrap: break-word;
+        }
+
+        .hero-actions {
             display: flex;
-            flex-direction: column;
-            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
             align-items: center;
         }
 
-        .hero-icon {
-            width: 120px;
-            height: 120px;
-            border-radius: 30px;
-            margin-bottom: 30px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        .secondary-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0 18px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            color: var(--ink);
+            text-decoration: none;
+            font-weight: 750;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .hero-visual {
+            position: relative;
+            min-height: 600px;
+        }
+
+        .watch-shot {
+            position: absolute;
+            width: min(42vw, 330px);
+            min-width: 210px;
+            border-radius: 40px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 34px 90px rgba(0, 0, 0, 0.55);
+            background: #000;
+        }
+
+        .watch-shot.primary {
+            top: 42px;
+            right: 12%;
+            transform: rotate(2deg);
+            z-index: 3;
+        }
+
+        .watch-shot.secondary {
+            top: 170px;
+            left: 4%;
+            width: min(31vw, 245px);
+            opacity: 0.82;
+            transform: rotate(-7deg);
+            z-index: 2;
+        }
+
+        .watch-shot.tertiary {
+            right: 3%;
+            bottom: 24px;
+            width: min(29vw, 230px);
+            opacity: 0.72;
+            transform: rotate(7deg);
+            z-index: 1;
+        }
+
+        .pulse-line {
+            position: absolute;
+            left: -6%;
+            right: -8%;
+            bottom: 64px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--cyan), var(--sun), var(--hot), transparent);
+            opacity: 0.7;
+        }
+
+        .section {
+            padding: clamp(72px, 9vw, 128px) clamp(20px, 5vw, 72px);
+        }
+
+        .section-header {
+            max-width: 880px;
+            margin-bottom: 44px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(36px, 5vw, 68px);
+            line-height: 1;
+            letter-spacing: 0;
+            margin-bottom: 18px;
+        }
+
+        .section-header p {
+            color: var(--muted);
+            font-size: 20px;
+            max-width: 720px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .feature {
+            min-height: 230px;
+            padding: 26px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02));
+        }
+
+        .feature strong {
+            display: block;
+            color: var(--ink);
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .feature p {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .accent-bar {
+            width: 54px;
+            height: 4px;
+            margin-bottom: 22px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--cyan), var(--sun), var(--hot));
+        }
+
+        .gallery-strip {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .gallery-strip a {
+            display: block;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid var(--line);
+            text-decoration: none;
+        }
+
+        .gallery-strip img {
+            width: 100%;
+            aspect-ratio: 422 / 514;
             object-fit: cover;
         }
 
-        .hero h1 {
-            font-size: 64px;
-            margin-bottom: 20px;
-            font-weight: 700;
-            letter-spacing: -2px;
-        }
-
-        .hero p {
-            font-size: 24px;
-            margin-bottom: 40px;
-            opacity: 0.95;
-            max-width: 600px;
-        }
-
-        .cta-buttons {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-bottom: 60px;
-        }
-
-        .btn {
-            padding: 16px 40px;
-            font-size: 18px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            text-decoration: none;
-            transition: all 0.3s;
-            font-weight: 600;
-        }
-
-        .btn-primary {
-            background: white;
-            color: #667eea;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-        }
-
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.2);
-            color: white;
-            border: 2px solid white;
-        }
-
-        .btn-secondary:hover {
-            background: white;
-            color: #667eea;
-        }
-
-        .features {
-            background: white;
-            padding: 80px 40px;
-        }
-
-        .features-grid {
-            max-width: 1200px;
-            margin: 0 auto;
+        .workflow {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 40px;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: clamp(32px, 6vw, 84px);
+            align-items: center;
+            background: #0b0a0d;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
         }
 
-        .feature-card {
-            text-align: center;
-        }
-
-        .feature-icon {
-            font-size: 48px;
-            margin-bottom: 20px;
-        }
-
-        .feature-card h3 {
-            color: #667eea;
-            margin-bottom: 15px;
-            font-size: 22px;
-        }
-
-        .feature-card p {
-            color: #666;
-            line-height: 1.8;
-        }
-
-        .specs {
-            background: #f8f9fa;
-            padding: 80px 40px;
-        }
-
-        .specs h2 {
-            text-align: center;
-            font-size: 42px;
-            margin-bottom: 60px;
-            color: #333;
-        }
-
-        .specs-grid {
-            max-width: 1000px;
+        .workflow img {
+            width: min(100%, 420px);
+            border-radius: 36px;
+            border: 1px solid var(--line);
+            box-shadow: 0 28px 90px rgba(0, 0, 0, 0.6);
             margin: 0 auto;
+        }
+
+        .use-list {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 40px;
+            gap: 18px;
+            margin-top: 28px;
         }
 
-        .spec-item {
-            background: white;
-            padding: 40px;
-            border-radius: 12px;
-            border-left: 4px solid #667eea;
+        .use-list div {
+            padding: 20px 0;
+            border-top: 1px solid var(--line);
         }
 
-        .spec-item h4 {
-            color: #667eea;
-            margin-bottom: 10px;
-            font-size: 16px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .spec-item p {
-            color: #666;
+        .use-list strong {
+            display: block;
             font-size: 18px;
+            margin-bottom: 6px;
         }
 
-        .cta-section {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 80px 40px;
+        .use-list p {
+            color: var(--muted);
+        }
+
+        .final-cta {
             text-align: center;
+            background: var(--ink);
+            color: #08070a;
         }
 
-        .cta-section h2 {
-            font-size: 48px;
-            margin-bottom: 30px;
+        .final-cta h2 {
+            font-size: clamp(36px, 6vw, 78px);
+            line-height: 1;
+            letter-spacing: 0;
+            max-width: 860px;
+            margin: 0 auto 22px;
         }
 
-        .cta-section p {
+        .final-cta p {
+            max-width: 640px;
+            margin: 0 auto 30px;
+            color: #554d5c;
             font-size: 20px;
-            margin-bottom: 40px;
-            opacity: 0.95;
+        }
+
+        .final-cta .app-store-link {
+            background: #08070a;
+            color: var(--ink);
         }
 
         .footer {
-            background: #1a1a1a;
-            color: #999;
-            padding: 40px;
-            text-align: center;
-            border-top: 1px solid #333;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 34px clamp(20px, 5vw, 72px);
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 14px;
         }
 
         .footer a {
-            color: #667eea;
+            color: var(--ink);
             text-decoration: none;
+            margin-left: 18px;
         }
 
-        .footer a:hover {
-            text-decoration: underline;
-        }
-
-        .divider {
-            height: 1px;
-            background: rgba(255, 255, 255, 0.1);
-            margin: 40px 0;
-        }
-
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 42px;
+        @media (max-width: 980px) {
+            .hero,
+            .workflow {
+                grid-template-columns: 1fr;
             }
 
-            .hero p {
-                font-size: 18px;
+            .hero {
+                padding-top: 116px;
             }
 
-            .cta-buttons {
+            .hero-copy {
+                max-width: 100%;
+            }
+
+            .hero-visual {
+                min-height: 520px;
+            }
+
+            .watch-shot.primary {
+                right: 10%;
+            }
+
+            .feature-grid,
+            .gallery-strip {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 680px) {
+            .site-nav {
+                position: sticky;
                 flex-direction: column;
-                align-items: center;
+                align-items: flex-start;
+                gap: 14px;
             }
 
-            .btn {
+            .nav-links {
                 width: 100%;
-                max-width: 300px;
+                justify-content: space-between;
+                gap: 10px;
+                font-size: 13px;
+            }
+
+            .nav-links .app-store-link {
+                display: none;
+            }
+
+            .hero {
+                min-height: auto;
+                padding-top: 42px;
+            }
+
+            h1 {
+                font-size: clamp(48px, 15vw, 58px);
+                overflow-wrap: break-word;
+            }
+
+            .eyebrow {
+                font-size: 11px;
+                letter-spacing: 0.12em;
+                line-height: 1.5;
+            }
+
+            .hero-actions a {
+                width: 100%;
+            }
+
+            .hero-visual {
+                min-height: 430px;
+            }
+
+            .watch-shot {
+                min-width: 170px;
+                border-radius: 30px;
+            }
+
+            .watch-shot.primary {
+                width: 240px;
+                right: 2%;
+            }
+
+            .watch-shot.secondary {
+                width: 180px;
+                left: 0;
+                top: 142px;
+            }
+
+            .watch-shot.tertiary {
+                display: none;
+            }
+
+            .feature-grid,
+            .gallery-strip {
+                grid-template-columns: 1fr;
+            }
+
+            .footer a {
+                margin-left: 0;
+                margin-right: 16px;
             }
         }
     </style>
 </head>
 <body>
-    <section class="hero">
-        <img src="HexaPulse_AppIcon.png" alt="HexaPulse App Icon" class="hero-icon">
-        <h1>HexaPulse</h1>
-        <p>See your sound come alive with real-time audio visualization on your Apple Watch</p>
-        <div class="cta-buttons">
-            <a href="https://apps.apple.com/" class="btn btn-primary">Get on App Store</a>
-            <a href="gallery.html" class="btn btn-secondary">See Screenshots</a>
+    <nav class="site-nav" aria-label="Primary navigation">
+        <a class="brand" href="index.html">
+            <img src="HexaPulse_AppIcon.png" alt="">
+            <span>HexaPulse</span>
+        </a>
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="support/">Support</a>
+            <a class="app-store-link" href="https://apps.apple.com/us/app/hexapulse/id6761449538">Get on App Store</a>
         </div>
-    </section>
+    </nav>
 
-    <section class="features">
-        <div class="features-grid">
-            <div class="feature-card">
-                <div class="feature-icon">🎵</div>
-                <h3>Real-time Visualization</h3>
-                <p>Watch your audio transform into beautiful hexagonal patterns that react instantly to every sound.</p>
+    <main>
+        <section class="hero">
+            <div class="hero-copy">
+                <div class="eyebrow">Live audio visualizer for Apple Watch</div>
+                <h1>Sound you can wear.</h1>
+                <p>HexaPulse turns the room around you into reactive color, motion, and rhythm. Built for musicians, DJs, dancers, visual artists, and anyone who wants their watch to pulse with the set.</p>
+                <div class="hero-actions">
+                    <a class="app-store-link" href="https://apps.apple.com/us/app/hexapulse/id6761449538">Get on App Store</a>
+                    <a class="secondary-link" href="gallery.html">View screenshots</a>
+                </div>
             </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">⌚</div>
-                <h3>Native watchOS Design</h3>
-                <p>Optimized from the ground up for Apple Watch with intuitive controls and smooth performance.</p>
+            <div class="hero-visual" aria-label="HexaPulse app screenshots">
+                <div class="watch-shot primary"><img src="screenshot-1.png" alt="HexaPulse neon geometric visualizer on Apple Watch"></div>
+                <div class="watch-shot secondary"><img src="screenshot-8.png" alt="HexaPulse radial equalizer visualizer"></div>
+                <div class="watch-shot tertiary"><img src="screenshot-3.png" alt="HexaPulse alternate visualization style"></div>
+                <div class="pulse-line" aria-hidden="true"></div>
             </div>
+        </section>
 
-            <div class="feature-card">
-                <div class="feature-icon">🎙️</div>
-                <h3>Built-in Microphone</h3>
-                <p>Capture audio directly from your Apple Watch's microphone for live, responsive visualizations.</p>
+        <section class="section" id="features">
+            <div class="section-header">
+                <h2>Made for the people who live inside sound.</h2>
+                <p>Use HexaPulse as a pocket light show, a rehearsal companion, a visual metronome for the room, or a quick way to give any sound a little stage presence.</p>
             </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">💫</div>
-                <h3>Watch Face Complication</h3>
-                <p>Quick-launch access to HexaPulse from your favorite watch faces with a single tap.</p>
+            <div class="feature-grid">
+                <article class="feature">
+                    <div class="accent-bar"></div>
+                    <strong>Realtime microphone response</strong>
+                    <p>Audio is analyzed live from Apple Watch, then translated into motion without recording or sending sound anywhere.</p>
+                </article>
+                <article class="feature">
+                    <div class="accent-bar"></div>
+                    <strong>Multiple visual modes</strong>
+                    <p>Move between waveform, spectrum, radial, geometric, orbital, analog, and particle-inspired looks.</p>
+                </article>
+                <article class="feature">
+                    <div class="accent-bar"></div>
+                    <strong>Built for performance moments</strong>
+                    <p>Open it during a DJ set, studio session, rehearsal, livestream, or late-night listening session and let the watch react.</p>
+                </article>
+                <article class="feature">
+                    <div class="accent-bar"></div>
+                    <strong>Watch face access</strong>
+                    <p>Complications keep HexaPulse close when you want to jump into a visual quickly.</p>
+                </article>
             </div>
+        </section>
 
-            <div class="feature-card">
-                <div class="feature-icon">⚡</div>
-                <h3>High Performance</h3>
-                <p>Smooth 60fps rendering ensures fluid animations even with complex audio patterns.</p>
+        <section class="section">
+            <div class="section-header">
+                <h2>Neon, minimal, reactive.</h2>
+                <p>A small screen can still feel alive. HexaPulse favors clean contrast, vivid color, and motion that tracks the energy in the room.</p>
             </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">🔒</div>
-                <h3>Privacy First</h3>
-                <p>All audio processing happens locally on your device. Nothing is recorded or transmitted.</p>
+            <div class="gallery-strip">
+                <a href="gallery.html"><img src="screenshot-2.png" alt="HexaPulse visualizer screenshot"></a>
+                <a href="gallery.html"><img src="screenshot-4.png" alt="HexaPulse geometric visualizer screenshot"></a>
+                <a href="gallery.html"><img src="screenshot-5.png" alt="HexaPulse waveform visualizer screenshot"></a>
+                <a href="gallery.html"><img src="screenshot-7.png" alt="HexaPulse high contrast visualizer screenshot"></a>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section class="specs">
-        <h2>Requirements</h2>
-        <div class="specs-grid">
-            <div class="spec-item">
-                <h4>Device</h4>
-                <p>Apple Watch Series 4 or later</p>
+        <section class="section workflow">
+            <img src="screenshot-8.png" alt="HexaPulse radial bars responding to sound">
+            <div>
+                <div class="section-header">
+                    <h2>For sets, studios, and soundchecks.</h2>
+                    <p>HexaPulse is not a utility dashboard. It is a compact visual instrument for the moments when music, ambience, and motion matter.</p>
+                </div>
+                <div class="use-list">
+                    <div>
+                        <strong>Artists and DJs</strong>
+                        <p>Add a responsive visual layer to performances, booth checks, and backstage moments.</p>
+                    </div>
+                    <div>
+                        <strong>Musicians and producers</strong>
+                        <p>Keep a live visual cue nearby while practicing, sketching ideas, or listening back.</p>
+                    </div>
+                    <div>
+                        <strong>Visual culture people</strong>
+                        <p>Turn everyday audio into something graphic, colorful, and immediate.</p>
+                    </div>
+                </div>
             </div>
+        </section>
 
-            <div class="spec-item">
-                <h4>OS Version</h4>
-                <p>watchOS 26.4 or later</p>
-            </div>
-
-            <div class="spec-item">
-                <h4>Permissions</h4>
-                <p>Microphone access (required)</p>
-            </div>
-        </div>
-    </section>
-
-    <section class="cta-section">
-        <h2>Ready to Visualize Your World?</h2>
-        <p>Join thousands of users experiencing audio in a whole new way</p>
-        <a href="https://apps.apple.com/" class="btn btn-primary">Download HexaPulse Today</a>
-        <div class="divider"></div>
-        <p>Questions? Visit our <a href="support/">support page</a> or contact us at <a href="mailto:noktirnal@drumnbus.com">noktirnal@drumnbus.com</a></p>
-    </section>
+        <section class="section final-cta">
+            <h2>Turn the room into motion.</h2>
+            <p>Download HexaPulse for Apple Watch and give your sound a visual pulse.</p>
+            <a class="app-store-link" href="https://apps.apple.com/us/app/hexapulse/id6761449538">Get on App Store</a>
+        </section>
+    </main>
 
     <footer class="footer">
-        <p>&copy; 2026 HexaPulse. All rights reserved.</p>
-        <p>HexaPulse is an independent watchOS application for Apple Watch.</p>
-        <p style="margin-top: 15px;"><a href="privacy.html">Privacy Policy</a></p>
+        <div>&copy; 2026 HexaPulse. Independent watchOS audio visualization.</div>
+        <div>
+            <a href="privacy.html">Privacy</a>
+            <a href="support/">Support</a>
+            <a href="gallery.html">Gallery</a>
+        </div>
     </footer>
 </body>
 </html>

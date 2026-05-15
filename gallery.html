@@ -3,233 +3,350 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HexaPulse Gallery - Screenshots</title>
+    <title>HexaPulse Gallery - Apple Watch Audio Visualizer</title>
+    <meta name="description" content="Screenshots from HexaPulse, a live audio visualizer for Apple Watch.">
     <style>
+        :root {
+            --bg: #060507;
+            --ink: #f8f3ea;
+            --muted: #b5abb8;
+            --line: rgba(255, 255, 255, 0.12);
+            --hot: #ff0f7b;
+            --sun: #ffd21a;
+            --cyan: #12f4e9;
+        }
+
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
+        }
+
+        html {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            overflow-x: hidden;
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: #f8f9fa;
-            padding: 20px;
+            min-width: 320px;
+            overflow-x: hidden;
+            background:
+                radial-gradient(circle at 78% 0%, rgba(255, 15, 123, 0.16), transparent 30rem),
+                radial-gradient(circle at 12% 8%, rgba(18, 244, 233, 0.12), transparent 26rem),
+                var(--bg);
         }
 
-        .header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 60px 40px;
-            text-align: center;
-            border-radius: 12px;
-            margin-bottom: 60px;
+        a {
+            color: inherit;
         }
 
-        .header h1 {
-            font-size: 48px;
-            margin-bottom: 10px;
-        }
-
-        .header p {
-            font-size: 18px;
-            opacity: 0.9;
+        img {
+            display: block;
+            max-width: 100%;
         }
 
         .nav {
-            max-width: 1200px;
-            margin: 0 auto 40px;
-            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 22px clamp(20px, 5vw, 72px);
+            border-bottom: 1px solid var(--line);
+            background: rgba(6, 5, 7, 0.72);
+            backdrop-filter: blur(18px);
         }
 
-        .nav a {
-            display: inline-block;
-            margin: 0 15px;
-            padding: 12px 24px;
-            background: white;
-            color: #667eea;
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
             text-decoration: none;
-            border-radius: 8px;
-            font-weight: 600;
-            transition: all 0.3s;
-            border: 2px solid #667eea;
+            font-weight: 850;
         }
 
-        .nav a:hover {
-            background: #667eea;
-            color: white;
+        .brand img {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            color: var(--ink);
+        }
+
+        .app-store-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0 18px;
+            border-radius: 8px;
+            background: var(--ink);
+            color: #08070a;
+            text-decoration: none;
+            font-weight: 850;
+        }
+
+        .hero {
+            padding: clamp(64px, 9vw, 116px) clamp(20px, 5vw, 72px) 46px;
+        }
+
+        .eyebrow {
+            color: var(--cyan);
+            font-size: 13px;
+            font-weight: 850;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-size: clamp(46px, 8vw, 104px);
+            line-height: 0.92;
+            letter-spacing: 0;
+            max-width: 900px;
+            margin-bottom: 24px;
+        }
+
+        .hero p {
+            max-width: 720px;
+            color: var(--muted);
+            font-size: 20px;
         }
 
         .gallery {
-            max-width: 1200px;
-            margin: 0 auto;
+            padding: 32px clamp(20px, 5vw, 72px) 90px;
         }
 
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            margin-bottom: 40px;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
         }
 
         .gallery-item {
-            background: white;
-            border-radius: 12px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
             overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .gallery-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            background: #000;
         }
 
         .gallery-item img {
             width: 100%;
-            height: auto;
-            display: block;
+            aspect-ratio: 422 / 514;
+            object-fit: cover;
         }
 
-        .gallery-item-info {
+        .gallery-copy {
             padding: 20px;
+            min-height: 134px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02));
+            border-top: 1px solid var(--line);
         }
 
-        .gallery-item-info h3 {
-            color: #667eea;
-            margin-bottom: 10px;
-            font-size: 16px;
+        .gallery-copy h2 {
+            font-size: 17px;
+            margin-bottom: 8px;
         }
 
-        .gallery-item-info p {
-            color: #666;
+        .gallery-copy p {
+            color: var(--muted);
             font-size: 14px;
             line-height: 1.5;
         }
 
+        .cta {
+            margin-top: 42px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 28px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .cta strong {
+            display: block;
+            font-size: 24px;
+            margin-bottom: 6px;
+        }
+
+        .cta p {
+            color: var(--muted);
+        }
+
         .footer {
-            background: #1a1a1a;
-            color: #999;
-            padding: 40px;
-            text-align: center;
-            border-radius: 12px;
-            margin-top: 60px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 34px clamp(20px, 5vw, 72px);
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 14px;
         }
 
         .footer a {
-            color: #667eea;
+            color: var(--ink);
             text-decoration: none;
+            margin-left: 18px;
         }
 
-        .footer a:hover {
-            text-decoration: underline;
+        @media (max-width: 1020px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
         }
 
-        @media (max-width: 768px) {
-            .header h1 {
-                font-size: 36px;
+        @media (max-width: 680px) {
+            .nav {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: space-between;
+                gap: 10px;
+                font-size: 13px;
+            }
+
+            .nav-links .app-store-link {
+                display: none;
             }
 
             .gallery-grid {
                 grid-template-columns: 1fr;
             }
 
-            .nav {
-                display: flex;
-                flex-direction: column;
-                gap: 10px;
+            h1,
+            p,
+            .gallery-copy h2,
+            .gallery-copy p {
+                overflow-wrap: break-word;
             }
 
-            .nav a {
-                margin: 0;
-                display: block;
+            .footer a {
+                margin-left: 0;
+                margin-right: 16px;
             }
         }
     </style>
 </head>
 <body>
-    <div class="header">
-        <h1>HexaPulse Gallery</h1>
-        <p>See HexaPulse in action</p>
-    </div>
-
-    <div class="nav">
-        <a href="index.html">← Back to Home</a>
-        <a href="support/">Support</a>
-    </div>
-
-    <div class="gallery">
-        <div class="gallery-grid">
-            <div class="gallery-item">
-                <img src="screenshot-1.png" alt="HexaPulse Screenshot 1">
-                <div class="gallery-item-info">
-                    <h3>Main Interface</h3>
-                    <p>The primary HexaPulse visualization interface with real-time audio response.</p>
-                </div>
-            </div>
-
-            <div class="gallery-item">
-                <img src="screenshot-2.png" alt="HexaPulse Screenshot 2">
-                <div class="gallery-item-info">
-                    <h3>Visualization Style 1</h3>
-                    <p>Beautiful hexagonal patterns responding to audio input.</p>
-                </div>
-            </div>
-
-            <div class="gallery-item">
-                <img src="screenshot-3.png" alt="HexaPulse Screenshot 3">
-                <div class="gallery-item-info">
-                    <h3>Visualization Style 2</h3>
-                    <p>Dynamic color-changing visualization modes.</p>
-                </div>
-            </div>
-
-            <div class="gallery-item">
-                <img src="screenshot-4.png" alt="HexaPulse Screenshot 4">
-                <div class="gallery-item-info">
-                    <h3>Visualization Style 3</h3>
-                    <p>Geometric patterns that evolve with audio frequencies.</p>
-                </div>
-            </div>
-
-            <div class="gallery-item">
-                <img src="screenshot-5.png" alt="HexaPulse Screenshot 5">
-                <div class="gallery-item-info">
-                    <h3>Visualization Style 4</h3>
-                    <p>Smooth, flowing animations synced to sound.</p>
-                </div>
-            </div>
-
-            <div class="gallery-item">
-                <img src="screenshot-6.png" alt="HexaPulse Screenshot 6">
-                <div class="gallery-item-info">
-                    <h3>Visualization Style 5</h3>
-                    <p>Complex multi-layered audio visualization.</p>
-                </div>
-            </div>
-
-            <div class="gallery-item">
-                <img src="screenshot-7.png" alt="HexaPulse Screenshot 7">
-                <div class="gallery-item-info">
-                    <h3>Visualization Style 6</h3>
-                    <p>Enhanced contrast visualization mode.</p>
-                </div>
-            </div>
-
-            <div class="gallery-item">
-                <img src="screenshot-8.png" alt="HexaPulse Screenshot 8">
-                <div class="gallery-item-info">
-                    <h3>Visualization Style 7</h3>
-                    <p>Final visualization mode showcasing the app's capabilities.</p>
-                </div>
-            </div>
+    <nav class="nav" aria-label="Primary navigation">
+        <a class="brand" href="index.html">
+            <img src="HexaPulse_AppIcon.png" alt="">
+            <span>HexaPulse</span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="support/">Support</a>
+            <a href="privacy.html">Privacy</a>
+            <a class="app-store-link" href="https://apps.apple.com/us/app/hexapulse/id6761449538">Get on App Store</a>
         </div>
-    </div>
+    </nav>
 
-    <div class="footer">
-        <p><strong>HexaPulse</strong> — Real-time Audio Visualization for Apple Watch</p>
-        <p style="margin-top: 15px;">Questions? <a href="support/">Visit our support page</a> or email <a href="mailto:noktirnal@drumnbus.com">noktirnal@drumnbus.com</a></p>
-        <p style="margin-top: 15px;">&copy; 2026 All rights reserved.</p>
-    </div>
+    <header class="hero">
+        <div class="eyebrow">Gallery</div>
+        <h1>Eight ways to see the room react.</h1>
+        <p>HexaPulse keeps the interface minimal and lets the visual modes carry the feeling: neon geometry, radial motion, waveform energy, and high-contrast looks for loud rooms and late nights.</p>
+    </header>
+
+    <main class="gallery">
+        <div class="gallery-grid">
+            <article class="gallery-item">
+                <img src="screenshot-1.png" alt="HexaPulse geometric visualizer">
+                <div class="gallery-copy">
+                    <h2>Geometric pulse</h2>
+                    <p>Bright lines and centered motion for clear, stage-like visual response.</p>
+                </div>
+            </article>
+            <article class="gallery-item">
+                <img src="screenshot-2.png" alt="HexaPulse alternate visualizer">
+                <div class="gallery-copy">
+                    <h2>Live color motion</h2>
+                    <p>Responsive shapes that shift with the sound around the watch.</p>
+                </div>
+            </article>
+            <article class="gallery-item">
+                <img src="screenshot-3.png" alt="HexaPulse audio visualization mode">
+                <div class="gallery-copy">
+                    <h2>Minimal signal</h2>
+                    <p>Simple movement for ambient spaces, listening sessions, and quiet rooms.</p>
+                </div>
+            </article>
+            <article class="gallery-item">
+                <img src="screenshot-4.png" alt="HexaPulse visual mode screenshot">
+                <div class="gallery-copy">
+                    <h2>Frequency geometry</h2>
+                    <p>Patterned motion that feels close to a tiny wearable light rig.</p>
+                </div>
+            </article>
+            <article class="gallery-item">
+                <img src="screenshot-5.png" alt="HexaPulse waveform visualizer">
+                <div class="gallery-copy">
+                    <h2>Wave response</h2>
+                    <p>Clean visual feedback for beats, voices, instruments, and ambience.</p>
+                </div>
+            </article>
+            <article class="gallery-item">
+                <img src="screenshot-6.png" alt="HexaPulse minimal dot mode">
+                <div class="gallery-copy">
+                    <h2>Low-light mode</h2>
+                    <p>Restrained color and deep contrast for subtle visual moments.</p>
+                </div>
+            </article>
+            <article class="gallery-item">
+                <img src="screenshot-7.png" alt="HexaPulse high contrast visualizer">
+                <div class="gallery-copy">
+                    <h2>High contrast</h2>
+                    <p>A louder look for bright stages, rehearsal rooms, and club energy.</p>
+                </div>
+            </article>
+            <article class="gallery-item">
+                <img src="screenshot-8.png" alt="HexaPulse radial audio visualizer">
+                <div class="gallery-copy">
+                    <h2>Radial bars</h2>
+                    <p>A compact equalizer-like burst for rhythm-heavy sound.</p>
+                </div>
+            </article>
+        </div>
+
+        <section class="cta">
+            <div>
+                <strong>Put the visualizer on your wrist.</strong>
+                <p>HexaPulse is available for Apple Watch on the App Store.</p>
+            </div>
+            <a class="app-store-link" href="https://apps.apple.com/us/app/hexapulse/id6761449538">Get on App Store</a>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div>&copy; 2026 HexaPulse. Independent watchOS audio visualization.</div>
+        <div>
+            <a href="index.html">Home</a>
+            <a href="support/">Support</a>
+            <a href="privacy.html">Privacy</a>
+        </div>
+    </footer>
 </body>
 </html>

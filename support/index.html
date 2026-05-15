@@ -11,58 +11,106 @@
             box-sizing: border-box;
         }
 
+        :root {
+            color-scheme: dark;
+            --bg: #050508;
+            --panel: rgba(15, 16, 24, 0.94);
+            --panel-strong: rgba(26, 27, 39, 0.98);
+            --text: #f6f4ff;
+            --muted: #b8b2c8;
+            --line: rgba(255, 255, 255, 0.12);
+            --accent: #78ffe2;
+            --accent-2: #ff5fd2;
+        }
+
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            line-height: 1.65;
+            color: var(--text);
+            background:
+                radial-gradient(circle at 14% 10%, rgba(120, 255, 226, 0.18), transparent 34rem),
+                radial-gradient(circle at 82% 6%, rgba(255, 95, 210, 0.16), transparent 32rem),
+                linear-gradient(145deg, #050508 0%, #0d0d14 48%, #050508 100%);
             min-height: 100vh;
-            padding: 20px;
+            padding: 28px;
+            overflow-x: hidden;
         }
 
         .container {
-            max-width: 800px;
+            width: 100%;
+            max-width: 920px;
             margin: 0 auto;
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.48);
             overflow: hidden;
+            backdrop-filter: blur(18px);
+        }
+
+        .site-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            padding: 18px 34px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .brand {
+            color: var(--text);
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
         }
 
         .header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
-            padding: 60px 40px;
-            text-align: center;
+            padding: 64px 40px 54px;
+            text-align: left;
+            background:
+                linear-gradient(135deg, rgba(120, 255, 226, 0.11), rgba(255, 95, 210, 0.1)),
+                var(--panel-strong);
         }
 
         .header h1 {
-            font-size: 48px;
-            margin-bottom: 10px;
+            font-size: clamp(42px, 8vw, 78px);
+            line-height: 0.95;
+            margin-bottom: 18px;
+            letter-spacing: 0;
         }
 
         .header p {
-            font-size: 18px;
-            opacity: 0.9;
+            max-width: 650px;
+            font-size: 19px;
+            color: var(--muted);
+            overflow-wrap: break-word;
         }
 
         .content {
-            padding: 40px;
+            padding: 44px 40px;
         }
 
         .section {
-            margin-bottom: 40px;
+            margin-bottom: 42px;
         }
 
         .section h2 {
-            color: #667eea;
+            color: var(--text);
             margin-bottom: 15px;
-            font-size: 24px;
+            font-size: 25px;
         }
 
         .section p {
             margin-bottom: 15px;
-            color: #555;
+            color: var(--muted);
+            overflow-wrap: break-word;
         }
 
         .feature-list {
@@ -74,71 +122,140 @@
             padding: 10px 0;
             padding-left: 30px;
             position: relative;
-            color: #555;
+            color: var(--muted);
+            overflow-wrap: break-word;
         }
 
         .feature-list li:before {
-            content: "✓";
+            content: "";
             position: absolute;
             left: 0;
-            color: #667eea;
-            font-weight: bold;
+            top: 18px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            box-shadow: 0 0 18px rgba(120, 255, 226, 0.55);
         }
 
         .contact-section {
-            background: #f8f9fa;
+            background: linear-gradient(135deg, rgba(120, 255, 226, 0.1), rgba(255, 95, 210, 0.08));
             padding: 30px;
             border-radius: 8px;
+            border: 1px solid var(--line);
             margin-top: 30px;
         }
 
         .contact-section h3 {
-            color: #667eea;
+            color: var(--text);
             margin-bottom: 15px;
+            font-size: 24px;
         }
 
         .contact-section p {
             margin-bottom: 10px;
+            color: var(--muted);
         }
 
         .contact-info {
-            background: white;
-            padding: 15px;
-            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 16px;
+            border-radius: 8px;
             margin-top: 15px;
-            border-left: 4px solid #667eea;
+            border: 1px solid var(--line);
+        }
+
+        strong {
+            color: var(--text);
         }
 
         .footer {
-            background: #f8f9fa;
+            background: rgba(255, 255, 255, 0.04);
             padding: 30px 40px;
             text-align: center;
-            border-top: 1px solid #e0e0e0;
-            color: #666;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
             font-size: 14px;
         }
 
         a {
-            color: #667eea;
+            color: var(--accent);
             text-decoration: none;
         }
 
         a:hover {
-            text-decoration: underline;
+            color: #ffffff;
+        }
+
+        .app-store-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 42px;
+            padding: 0 18px;
+            border-radius: 999px;
+            background: #f6f4ff;
+            color: #08080d;
+            font-weight: 800;
+            box-shadow: 0 12px 34px rgba(120, 255, 226, 0.18);
+        }
+
+        .app-store-link:hover {
+            color: #08080d;
+            transform: translateY(-1px);
+            text-decoration: none;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 14px;
+            }
+
+            .site-nav,
+            .content,
+            .header,
+            .footer {
+                padding-left: 22px;
+                padding-right: 22px;
+            }
+
+            .site-nav {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .nav-links {
+                justify-content: flex-start;
+            }
+
+            .header h1,
+            .section h2,
+            .contact-section h3 {
+                overflow-wrap: break-word;
+            }
         }
     </style>
 </head>
 <body>
     <div class="container">
+        <nav class="site-nav" aria-label="Site navigation">
+            <a class="brand" href="../index.html">HexaPulse</a>
+            <div class="nav-links">
+                <a href="../gallery.html">Gallery</a>
+                <a href="../privacy.html">Privacy</a>
+                <a class="app-store-link" href="https://apps.apple.com/us/app/hexapulse/id6761449538">Get on App Store</a>
+            </div>
+        </nav>
+
         <div class="header">
             <h1>HexaPulse</h1>
-            <p>Real-time Audio Visualization for Apple Watch</p>
+            <p>Support for the Apple Watch audio visualizer built for artists, performers, DJs, and anyone who wants sound to become motion.</p>
         </div>
 
         <div class="content">
             <div class="section">
                 <h2>Welcome to HexaPulse Support</h2>
-                <p>HexaPulse is a native Apple Watch application that transforms your audio into beautiful, dynamic hexagonal visualizations in real-time. This support page provides information about the app and how to get help.</p>
+                <p>HexaPulse is a native Apple Watch application that transforms your audio into dynamic, real-time visuals. This support page provides information about the app and how to get help.</p>
             </div>
 
             <div class="section">
@@ -178,12 +295,12 @@
                 <div class="contact-info">
                     <strong>Email:</strong> <a href="mailto:noktirnal@drumnbus.com">noktirnal@drumnbus.com</a>
                 </div>
-                <p style="margin-top: 15px; font-size: 14px;">You can also send feedback through the App Store app on your Apple Watch or iPhone, or visit the HexaPulse app page in the App Store and use the "Contact Developer" option.</p>
+                <p style="margin-top: 15px; font-size: 14px;">You can also send feedback through the App Store app on your Apple Watch or iPhone, or visit the <a href="https://apps.apple.com/us/app/hexapulse/id6761449538">HexaPulse App Store page</a> and use the "Contact Developer" option.</p>
             </div>
 
             <div class="section" style="margin-top: 40px;">
                 <h2>Getting Started</h2>
-                <p><strong>Step 1:</strong> Download HexaPulse from the Apple App Store on your Apple Watch or iPhone Companion App.</p>
+                <p><strong>Step 1:</strong> Download HexaPulse from the <a href="https://apps.apple.com/us/app/hexapulse/id6761449538">Apple App Store</a> on your Apple Watch or iPhone Companion App.</p>
                 <p><strong>Step 2:</strong> Grant microphone permissions when prompted.</p>
                 <p><strong>Step 3:</strong> Open the app and enjoy real-time audio visualization!</p>
                 <p><strong>Step 4:</strong> Optional: Add the complication to your watch face for quick access.</p>
